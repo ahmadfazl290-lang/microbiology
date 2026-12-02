@@ -1,0 +1,71 @@
+:root{--ink:#152b3a;--muted:#526575;--teal:#086b69;--bg:#eef4f5;--paper:#fff;--line:#d8e2e6;--good:#136b40;--bad:#a5262d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#123b4a;color:#fff;padding:28px max(20px,calc((100vw - 1100px)/2));}
+header h1{font-size:clamp(26px,4vw,38px);margin:0 0 5px;line-height:1.2}
+header p{margin:0;color:#d6e9ed}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 90px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat,.panel,.question{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.stat{padding:12px 15px}
+.stat strong{display:block;font-size:24px;color:var(--teal)}
+.stat span,.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.panel{padding:18px}
+.sidebar{position:sticky;top:12px;align-self:start}
+.sidebar h2{font-size:17px;margin:0 0 10px}
+.module{display:block;width:100%;padding:12px;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;font-size:14px;line-height:1.3}
+.module small{display:block;color:var(--muted);margin-top:4px}
+.module.active{background:#d9f2ef;border-color:#228783;font-weight:700}
+.intro h2{font-size:24px;line-height:1.25;margin:0 0 8px}
+.intro p{margin:6px 0}
+.progress{height:8px;background:#e2eaed;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress span{display:block;background:#16867e;height:100%;width:0}
+.question{padding:18px;margin:12px 0;scroll-margin-top:20px}
+.qhead{font-size:17px;font-weight:700;margin:0 0 13px}
+.qnum{font-size:12px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 6px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin:7px 0;cursor:pointer;background:white}
+.option:hover{background:#f1f9f9}
+.option input{accent-color:#086b69;margin:5px 0 0;flex-shrink:0}
+.option.selected{border-color:#238681;background:#e8f6f5}
+.option.correct{border-color:#278552;background:#e8f7ee;color:#125c35;font-weight:650}
+.option.wrong{border-color:#bd4550;background:#fff0f0;color:#8b1f29}
+.option.locked{cursor:default}
+.letter{font-weight:700;min-width:18px}
+.feedback{border-left:4px solid var(--teal);background:#f1f7f7;padding:12px 14px;margin-top:14px;border-radius:5px;font-size:14px}
+.feedback p{margin:5px 0}
+.feedback .status{font-weight:800}
+.feedback .status.good{color:var(--good)}
+.feedback .status.bad{color:var(--bad)}
+.source{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid #b7c8cf;background:white;color:var(--ink);font:inherit;font-weight:650;padding:10px 15px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.btn:hover{filter:brightness(.95)}
+.btn:focus-visible,.module:focus-visible,.option:focus-within{outline:3px solid #d7a22c;outline-offset:2px}
+.bottom{margin:18px 0}
+.score{padding:16px;background:#e5f4f2;border:1px solid #aad4d0;border-radius:8px;margin:12px 0}
+.score strong{font-size:26px}
+.stickybar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 18px;box-shadow:0 -3px 16px #123b4a12;z-index:4}
+.stickyinner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.note{font-size:13px;color:var(--muted);margin:16px 0}
+.tag{font-size:12px;font-weight:700;color:var(--teal)}
+@media(max-width:760px){.layout{display:block}
+.sidebar{position:static;margin-bottom:15px}
+.sidebar nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.module{margin:0}
+.summary{grid-template-columns:1fr 1fr}
+.question{padding:14px}
+.stickyinner{font-size:13px}
+.btn{padding:9px 12px}
+}
+@media print{.sidebar,.stickybar,.controls{display:none}
+.layout{display:block}
+.question{break-inside:avoid}
+.summary{display:none}
+body{background:white}
+main{padding:0}
+header{background:white;color:black}
+header p{color:#444}
+}
+
